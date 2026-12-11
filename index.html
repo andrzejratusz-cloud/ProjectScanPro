@@ -19,23 +19,21 @@
 .case-results ul{list-style:none;padding:0;margin:0}
 .case-results li{padding:7px 0 11px;border-bottom:1px solid #9ebd70;font-size:13px}
 .case-results strong{display:block;font:600 36px/1.1 'Barlow Condensed','Arial Narrow',sans-serif}
-.case-results figcaption,.protocol figcaption{font-size:12px;margin-top:12px}
-.protocol{margin:24px 0 0;max-width:900px}
-.protocol-preview{display:block;position:relative;border:1px solid #9ca68f;background:#eff0e8;cursor:zoom-in}
-.protocol-preview img{display:block;width:100%;height:auto}
-.protocol-preview span{display:block;padding:10px 16px;border-top:1px solid #cdd1c5;background:#dde7cb;font-size:13px;font-weight:700}
+.case-results figcaption{font-size:12px;margin-top:12px}
 .practice a:focus-visible{outline-color:#42582c}
-.protocol .textlink{display:inline-block;font-size:13px;font-weight:700;margin-top:5px}
-.protocol-dialog{width:min(96vw,1000px);max-height:92vh;padding:14px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
-.protocol-dialog::backdrop{background:#000c}
-.protocol-dialog form{position:sticky;top:0;display:flex;justify-content:flex-end;margin-bottom:12px}
-.protocol-dialog .button{padding:10px 14px}
-.protocol-dialog img{display:block;width:100%;min-width:680px}
+.case-study > .textlink{display:inline-block;font-size:13px;font-weight:700;margin-top:24px}
+.report-dialog{width:min(94vw,1100px);height:88dvh;max-height:88dvh;padding:0;border:1px solid var(--line);background:var(--panel);color:var(--text);overflow:hidden}
+.report-dialog[open]{display:flex;flex-direction:column}
+.report-dialog::backdrop{background:#000b}
+.report-dialog form{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
+.report-dialog .button{padding:10px 14px}
+.report-dialog iframe{flex:1;min-height:0;width:100%;border:0;background:#fff}
+html:has(.report-dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 .report-list{padding-left:22px;margin:0}
 .report-list li{padding:14px 4px;border-bottom:1px solid #9ebd70;font-size:13px;line-height:1.5}
 .scope p+p{margin-top:8px}
 @media(max-width:760px){.case-grid{grid-template-columns:1fr}nav{display:none}}
-@media(max-width:650px){.hero-grid .machine-photo{margin:10px 0 24px}.protocol-dialog{padding:8px}}
+@media(max-width:650px){.hero-grid .machine-photo{margin:10px 0 24px}}
 @media(max-width:500px){.hero h1{font-size:clamp(38px,12.5vw,62px)}.hero-actions{flex-wrap:wrap;gap:10px}}
 </style></head><body><div class="wrap"><header><a href="#" class="brand" aria-label="Project Scan Pro — początek"><svg viewBox="0 0 40 44" fill="none"><path d="M14 3H3v11M26 3h11v11M37 30v11H26M14 41H3V30" stroke="#d0f878" stroke-width="2"/><path d="m11 29 9-18 9 18h-6l-3-7-3 7z" fill="#d0f878"/></svg><span>PROJECT SCAN PRO<small>ENGINEERING AUDIT</small></span></a><nav aria-label="Nawigacja"><a href="#podejscie">Nasze podejście</a><a href="#zakres">Zakres audytu</a><a href="#badanie">Przykład badania</a><a href="#rezultat">Co otrzymujesz</a></nav><a class="navcta" href="#kontakt">Porozmawiajmy <span>↗</span></a></header><main><section class="hero"><div class="eyebrow">Kompleksowy audyt maszyn przemysłowych</div><div class="hero-grid"><div><h1>Twoja maszyna.<br>Większy <em>potencjał.</em></h1><p>Sprawdzamy, co naprawdę ogranicza jej pracę.<br>Łączymy analizę mechaniki, automatyki i obsługi, aby wskazać drogę do wyższej wydajności i niezawodności.</p><div class="hero-actions"><a class="button" href="#kontakt">Porozmawiajmy o audycie <span>↗</span></a><a class="textlink" href="#zakres">Poznaj zakres ↓</a></div></div><figure class="machine-photo">
   <div class="machine-image">
@@ -72,20 +70,16 @@
           <figcaption>Wyniki jednego okresu obserwacji</figcaption>
         </figure>
       </div>
-      <figure class="protocol">
-        <a class="protocol-preview" href="assets/protokol-obserwacji.png" aria-label="Powiększ fragment protokołu">
-          <img src="assets/protokol-obserwacji.png" width="900" height="655" loading="lazy" alt="Podsumowanie przestojów i cztery wybrane wpisy z dziennika obserwacji">
-          <span>Powiększ podgląd ↗</span>
-        </a>
-        <figcaption>Fragment rzeczywistego protokołu obserwacji maszyny</figcaption>
-        <a class="textlink" href="protokol-obserwacji.html" download>Pobierz fragment protokołu (HTML) ↓</a>
-      </figure>
+      <a class="textlink" id="verification-report-link" href="raport-weryfikacji-maszyny.html" aria-haspopup="dialog">Szczegółowy raport z weryfikacji maszyny ↗</a>
     </article>
   </div>
 </section>
-<dialog class="protocol-dialog" aria-label="Powiększony fragment protokołu">
-  <form method="dialog"><button class="button">Zamknij ×</button></form>
-  <img alt="Podsumowanie przestojów i cztery wybrane wpisy z dziennika obserwacji">
+<dialog class="report-dialog" aria-labelledby="verification-report-title">
+  <form method="dialog">
+    <strong id="verification-report-title">Szczegółowy raport z weryfikacji maszyny</strong>
+    <button class="button" autofocus>Zamknij ×</button>
+  </form>
+  <iframe title="Raport z obserwacji stołu obrotowego"></iframe>
 </dialog>
 <section class="report" id="rezultat"><div class="wrap report-grid"><div><div class="section-label">03 / Rezultat współpracy</div><h2>Co otrzymujesz</h2><p>Raport wskazuje, gdzie maszyna traci czas i od których działań warto zacząć. Oszczędności i poprawę wydajności określamy po pomiarze efektów wdrożenia.</p></div>
 <ol class="report-list">
@@ -97,15 +91,16 @@
 </ol></div></section>
 <div class="wrap"><aside class="scope"><h3>Precyzyjnie określony zakres.</h3><div><p>Otoczenie produkcyjne analizujemy tylko w zakresie, w jakim bezpośrednio wpływa na pracę badanej maszyny.</p><p>Zakres badania może obejmować przegląd dokumentacji, ocenę osłon i zabezpieczeń, analizę ryzyka oraz weryfikację funkcji bezpieczeństwa. Przed rozpoczęciem ustalamy zakres prac i właściwe dla danej maszyny wymagania przepisów oraz norm.</p></div></aside><section class="contact" id="kontakt"><div><div class="eyebrow">04 / Kolejny krok</div><h2>Odkryj, co może<br>Twoja maszyna.</h2><p>Opisz maszynę i wyzwania, z którymi się mierzysz. Przygotuj krótki opis do rozmowy o zakresie audytu.</p></div><div class="contact-box"><h3>Zacznij od konkretów.</h3><p>Jaka maszyna? Co ogranicza jej pracę? Jaki efekt chcesz osiągnąć?</p><label for="brief" class="section-label">Twój opis maszyny</label><textarea id="brief" placeholder="Typ maszyny, obecny problem, oczekiwany rezultat…"></textarea><button class="button" id="copy">Skopiuj opis do zapytania <span>↗</span></button><small>Opis zostanie skopiowany do schowka. Ta strona nie wysyła zapytań — dane kontaktowe firmy nie zostały jeszcze podane.</small><div class="status" id="status" role="status"></div></div></section><footer><a class="brand" href="#"><svg viewBox="0 0 40 44" fill="none"><path d="M14 3H3v11M26 3h11v11M37 30v11H26M14 41H3V30" stroke="#d0f878" stroke-width="2"/><path d="m11 29 9-18 9 18h-6l-3-7-3 7z" fill="#d0f878"/></svg>PROJECT SCAN PRO</a><span>© <span id="year"></span> Project Scan Pro · Technika. Analiza. Potencjał.</span></footer></div>
 <script>
-const protocolPreview = document.querySelector('.protocol-preview');
-const protocolDialog = document.querySelector('.protocol-dialog');
-protocolPreview.addEventListener('click', event => {
-  if (!protocolDialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+const verificationReportLink = document.getElementById('verification-report-link');
+const verificationReportDialog = document.querySelector('.report-dialog');
+verificationReportLink.addEventListener('click', event => {
+  if (!verificationReportDialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  protocolDialog.querySelector('img').src = protocolPreview.href;
-  protocolDialog.showModal();
+  const reportFrame = verificationReportDialog.querySelector('iframe');
+  if (!reportFrame.hasAttribute('src')) reportFrame.src = verificationReportLink.href;
+  verificationReportDialog.showModal();
 });
-protocolDialog.addEventListener('close', () => protocolPreview.focus());
+verificationReportDialog.addEventListener('close', () => verificationReportLink.focus({ preventScroll: true }));
 
 const stages=[['Poznanie maszyny','Punkt wyjścia do rzetelnej diagnozy',['Przeznaczenie, konstrukcja i zasada działania.','Dokumentacja techniczna i parametry nominalne.','Historia awarii, napraw i modyfikacji.','Wstępna ocena stanu technicznego.']],['Analiza konstrukcji i mechaniki','Mechanizmy, ruchy i ograniczenia',['Mechanizmy, napędy, pneumatyka i hydraulika.','Czasy i zakresy ruchów poszczególnych elementów.','Zbędne ruchy i ograniczenia konstrukcyjne.','Możliwości przyspieszenia pracy mechanizmów.']],['Analiza automatyki i sterowania','Logika pracy i synchronizacja',['Sekwencje pracy PLC, robotów i napędów.','Synchronizacja i możliwość równoległej pracy mechanizmów.','Opóźnienia programowe i czas reakcji urządzeń.','Możliwości optymalizacji cyklu automatycznego.']],['Pomiary rzeczywistej wydajności','Rzeczywisty cykl zamiast założeń',['Pomiar całkowitego czasu cyklu i jego składowych.','Rejestracja przestojów i mikroprzestojów.','Analiza przyczyn i częstotliwości zatrzymań.','Ocena powtarzalności cyklu.','Porównanie wydajności rzeczywistej z nominalną.']],['Analiza obsługi maszyny','Operator, ergonomia i przezbrojenia',['Załadunek, rozładunek i czynności operatora.','Ergonomia oraz dostęp do elementów maszyny.','Trudności obsługowe i zbędne czynności.','Przezbrojenia, regulacje i usuwanie zakłóceń.','Wpływ obsługi na czas cyklu i przestoje.']],['Analiza bezpieczeństwa','Zagrożenia i ograniczenie ryzyka',['Identyfikacja zagrożeń związanych z konstrukcją i eksploatacją.','Ocena osłon, blokad i funkcji bezpieczeństwa.','Analiza zagrożeń podczas pracy, obsługi i konserwacji.','Ustalenie właściwych wymagań przepisów i norm dla danej maszyny.','Propozycje eliminacji zagrożeń i ograniczenia ryzyka.']],['Analiza zużycia i niezawodności','Stan podzespołów i możliwe awarie',['Stan techniczny mechanizmów i podzespołów.','Luzy, drgania, zużycie i nieprawidłowości działania.','Elementy szczególnie narażone na awarie.','Potencjalne zagrożenia przyszłymi uszkodzeniami.','Wpływ stanu technicznego na wydajność i bezpieczeństwo.']],['Optymalizacja i raport końcowy','Wnioski przekute w plan działania',['Lista wszystkich wykrytych problemów.','Propozycje usprawnień mechanicznych, programowych i obsługowych.','Priorytety działań związanych z bezpieczeństwem.','Ustalenie zakresu pomiaru porównawczego po wdrożeniu zmian.','Podział usprawnień według kosztów i trudności wdrożenia.']]];
 document.getElementById('stages').innerHTML=stages.map((s,i)=>`<details ${i===0?'open':''}><summary><span class="num">0${i+1}</span><h3>${s[0]}</h3><span class="hint">${s[1]}</span><span class="plus" aria-hidden="true">+</span></summary><ul class="detail-body">${s[2].map(t=>`<li>${t}</li>`).join('')}</ul></details>`).join('');
